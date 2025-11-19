@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LifeStream — Donate Blood, Save Lives</title>
+  <meta name="description" content="LifeStream — A polished, feature-rich blood donation landing page with booking, info, events, and community features." />
+  <style>
+   
+    :root{
+      --bg-1: #0f1724;              /* deep midnight - used in hero accent */
+      --bg-2: #071428;              /* darker blue */
+      --card: #ffffff;
+      --muted: #64748b;
+      --text: #0b1220;
+      --accent-1: #ff4d4f;          /* primary red */
+      --accent-2: #ff8a65;          /* coral */
+      --accent-3: #ffb4a2;          /* soft peach */
+      --glass: rgba(255,255,255,0.06);
+      --max-width: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.12);
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --muted-2: #94a3b8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* -------------------------
+       Base resets & utilities
+       ------------------------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);color:var(--text);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+    a{color:inherit}
+    img{max-width:100%;height:auto;display:block}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* -------------------------
+       Header
+       ------------------------- */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));backdrop-filter: blur(6px);z-index:60;border-bottom:1px solid rgba(15,23,36,0.04)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:18px;box-shadow:0 10px 30px rgba(255,77,79,0.12)}
+    .brand .title{font-weight:900;font-size:18px;line-height:1}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:700}
+    nav a:hover{color:var(--text);background:rgba(15,23,36,0.03)}
+    .header-actions{display:flex;gap:8px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:800}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;box-shadow:0 8px 30px rgba(255,77,79,0.14)}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--text)}
+
+    /* -------------------------
+       Hero area
+       ------------------------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .hero-card{padding:28px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#fff7f7);box-shadow:var(--shadow);border:1px solid rgba(255,77,79,0.05)}
+    .hero-left h1{font-size:36px;margin:0 0 12px;line-height:1.05;color:var(--bg-1)}
+    .hero-left p{Margin:0 0 18px;color:var(--muted);font-size:16px}
+    .cta-wrap{display:flex;gap:12px;align-items:center}
+    .small-stats{display:flex;gap:12px;margin-top:16px}
+    .small-stats .s{background:linear-gradient(180deg,#fff,#ffefef);padding:10px;border-radius:12px;flex:1;text-align:center;border:1px solid rgba(255,77,79,0.04)}
+    .s b{display:block;font-size:20px}
+
+    /* hero aside - search */
+    aside.card{padding:18px;border-radius:14px;background:linear-gradient(180deg,#fff,#fbfbff);box-shadow:0 12px 36px rgba(2,6,23,0.06);border:1px solid rgba(0,0,0,0.04)}
+    aside.card h3{margin:0 0 8px}
+    .search-input{display:flex;gap:8px}
+    .search-input input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6e9ef}
+    .search-input button{padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;border:0;font-weight:800}
+
+    /* -------------------------
+       Cards grid & features
+       ------------------------- */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.02));border:1px solid rgba(0,0,0,0.04)}
+    .feature h3{margin:6px 0 8px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* -------------------------
+       Donor actions & booking form
+       ------------------------- */
+    .booking{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px}
+    .form input,.form select,.form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-top:8px;font-size:14px}
+    .form label{display:block;margin-top:12px;font-weight:700}
+    .form .submit{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;border:0;font-weight:800}
+
+    /* -------------------------
+       Donation types / icons
+       ------------------------- */
+    .donation-types{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .don-type{flex:1;min-width:180px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbff);border:1px solid rgba(0,0,0,0.04);text-align:center}
+    .don-type b{display:block;margin-top:8px}
+    .don-type p{color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* -------------------------
+       Testimonials & stories
+       ------------------------- */
+    .testimonials{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .testimonial{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff7f8);border:1px solid rgba(0,0,0,0.04)}
+    .testimonial p{color:var(--muted);font-size:14px}
+
+    /* -------------------------
+       FAQ & helper styles
+       ------------------------- */
+    .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    details{background:linear-gradient(180deg,#fff,#fbfbff);padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+    summary{cursor:pointer;font-weight:800}
+    summary:focus{outline:2px solid rgba(255,77,79,0.12)}
+
+    /* -------------------------
+       Map placeholder
+       ------------------------- */
+    .map{height:220px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#fff);display:flex;align-items:center;justify-content:center;border:1px dashed rgba(99,102,241,0.12);color:var(--muted);font-weight:700}
+
+    /* -------------------------
+       Modal & overlays
+       ------------------------- */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;z-index:80}
+    .modal{background:var(--card);padding:18px;border-radius:12px;max-width:620px;width:100%;box-shadow:0 20px 50px rgba(2,6,23,0.4)}
+    .modal h3{margin:0 0 12px}
+    .modal form{display:grid;gap:8px}
+
+    /* -------------------------
+       Counters & animated numbers
+       ------------------------- */
+    .counters{display:flex;gap:12px;margin-top:12px}
+    .counter{flex:1;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff9f8);text-align:center;border:1px solid rgba(0,0,0,0.04)}
+    .counter h3{margin:0;font-size:20px;color:var(--accent-1)}
+
+    /* -------------------------
+       Footer & utilities
+       ------------------------- */
+    footer{margin-top:30px;padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+    .to-top{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;padding:10px;border-radius:999px;border:0;display:none;z-index:80}
+
+    /* -------------------------
+       Responsive breakpoints
+       ------------------------- */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:repeat(2,1fr)}
+      .donation-types{grid-template-columns:repeat(2,1fr)}
+      .booking{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      nav a{display:none}
+      header{gap:12px}
+      .grid{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .hero-left h1{font-size:28px}
+    }
+
+    /* -------------------------
+       Small animations
+       ------------------------- */
+    @keyframes floaty { 0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)} }
+    .floaty{animation:floaty 6s ease-in-out infinite}
+    @keyframes appear { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    .appear{animation:appear .6s ease forwards}
+
+   
+    button:focus, a:focus, input:focus, select:focus, textarea:focus { outline: 3px solid rgba(255,77,79,0.12); outline-offset:2px; }
+      </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header role="banner" aria-label="Main header">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">LS</div>
+        <div>
+          <div class="title">LifeStream</div>
+          <div style="font-size:12px;color:var(--muted)">Donate blood • Save lives</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#how">How</a>
+        <a href="#donation">Donation</a>
+        <a href="#stories">Stories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="openModal()">Quick Book</button>
+        <button class="btn btn-primary" onclick="scrollToSection('#donation')">Become a Donor</button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left hero-card appear">
+          <h1>Be a hero — give the gift of life.</h1>
+          <p>Every few seconds, someone needs blood. A single donation can save up to three lives. Find centers, learn eligibility, and book your spot — all here.</p>
+
+          <div class="cta-wrap">
+            <button class="btn btn-primary" onclick="openModal()">Book Appointment</button>
+            <button class="btn btn-ghost" onclick="scrollToSection('#how')">Learn How</button>
+          </div>
+
+          <div class="small-stats" aria-hidden="true">
+            <div class="s"><b>1</b> donation can save 3 lives</div>
+            <div class="s"><b id="repeat-percent">56%</b> repeat donors</div>
+            <div class="s"><b>Every 2</b> seconds someone needs blood</div>
+          </div>
+
+          <div class="counters" style="margin-top:16px">
+            <div class="counter"><h3 id="cDon">0</h3><p>Donations this month</p></div>
+            <div class="counter"><h3 id="cLives">0</h3><p>Lives impacted</p></div>
+            <div class="counter"><h3 id="cCenters">0</h3><p>Active centers</p></div>
+          </div>
+        </div>
+
+        <aside class="card" aria-labelledby="search-title" role="region">
+          <h3 id="search-title">Find donation centers</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Enter your city or PIN code (demo) and we'll show nearby centers.</p>
+
+          <div class="search-input" role="search" aria-label="Search donation centers">
+            <input id="location" placeholder="City / PIN code" aria-label="Enter your city or PIN code" />
+            <button onclick="mockSearch()">Search</button>
+          </div>
+
+          <div id="searchResults" style="margin-top:12px;display:none" aria-live="polite"></div>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:700;margin-bottom:8px">Map</div>
+            <div class="map">Map placeholder — integrate a map API</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" style="margin-top:28px">
+        <div class="hero-card">
+          <h2 style="margin-top:0">About LifeStream</h2>
+          <p style="color:var(--muted)">LifeStream is a community-first initiative to encourage voluntary blood donation, educate donors, and connect donors with local hospitals and blood banks. We focus on safety, transparency, and convenience.</p>
+
+          <div class="grid" style="margin-top:14px">
+            <div class="feature">
+              <h3>Safe &amp; Sterile</h3>
+              <p>Collections follow strict safety protocols and use single-use sterile equipment.</p>
+            </div>
+            <div class="feature">
+              <h3>Community Focus</h3>
+              <p>We partner with hospitals, NGOs and colleges to host drives that are safe and accessible.</p>
+            </div>
+            <div class="feature">
+              <h3>Transparent</h3>
+              <p>Know where your donation goes, how it’s processed, and the impact it makes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW -->
+      <section id="how" class="section">
+        <h2>How to donate</h2>
+        <div class="hero-card" style="margin-top:12px">
+          <ol style="color:var(--muted);margin-left:18px">
+            <li>Register at a blood bank or our quick booking tool.</li>
+            <li>Complete a short health questionnaire and basic check-up (hemoglobin, blood pressure).</li>
+            <li>Donate — the blood draw usually takes ~10 minutes; total visit 45–60 minutes.</li>
+            <li>Refresh — have snacks and avoid heavy lifting for 24 hours.</li>
+          </ol>
+        </div>
+
+        <div style="margin-top:12px" class="donation-types" aria-hidden="false">
+          <div class="don-type">
+            <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c0 4-8 6-8 11a8 8 0 0 0 16 0c0-5-8-7-8-11z" fill="#ffdede"/></svg>
+            <b>Whole blood</b>
+            <p>Standard donation used widely in transfusions.</p>
+          </div>
+
+          <div class="don-type">
+            <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff2e0"/></svg>
+            <b>Platelets</b>
+            <p>Used for cancer patients and those needing clotting support.</p>
+          </div>
+
+          <div class="don-type">
+            <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#eef7ff"/></svg>
+            <b>Plasma</b>
+            <p>Used in emergencies and immune therapy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DONATION / BOOKING -->
+      <section id="donation" style="margin-top:28px">
+        <h2>Book a donation slot</h2>
+        <div class="hero-card booking">
+          <div>
+            <form id="contactForm" class="form" onsubmit="submitForm(event)" aria-label="Booking form">
+              <label for="name">Full name</label>
+              <input id="name" required />
+
+              <label for="email">Email</label>
+              <input id="email" type="email" required />
+
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" type="tel" placeholder="+91 98765 43210" />
+
+              <label for="blood">Blood group</label>
+              <select id="blood">
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+
+              <label for="when">Preferred date & time</label>
+              <input id="when" type="datetime-local" />
+
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" rows="3" placeholder="Any special requests..."></textarea>
+
+              <button type="submit" class="submit">Send request</button>
+            </form>
+
+            <div id="formMsg" style="margin-top:10px;color:var(--muted);display:none" aria-live="polite"></div>
+          </div>
+
+          <aside>
+            <h4 style="margin-top:0">Walk-in hours</h4>
+            <p class="muted" style="margin-bottom:6px">Mon — Sat: 9:00 AM — 5:00 PM</p>
+            <h4 style="margin-bottom:6px">Emergency contacts</h4>
+            <p style="margin:0;color:var(--muted)">+91 98765 43210<br>support@lifestream.example</p>
+
+            <div style="margin-top:12px">
+              <button onclick="openModal()" style="width:100%;padding:10px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.06);font-weight:700">Quick book</button>
+            </div>
+
+            <div style="margin-top:16px">
+              <h4>Nearby centers</h4>
+              <ul id="nearbyList" style="color:var(--muted);padding-left:18px">
+                <li>Red Cross Donation Center — 2.5 km</li>
+                <li>City Blood Bank — 3.1 km</li>
+                <li>Community Hospital — 4.6 km</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- STORIES -->
+      <section id="stories" style="margin-top:28px">
+        <h2>Donor stories</h2>
+        <div class="hero-card">
+          <div class="testimonials" id="testimonials">
+            <div class="testimonial"><strong>Priya S.</strong><p>I donated for the first time — the staff were supportive. It was quick and rewarding.</p></div>
+            <div class="testimonial"><strong>Rahul K.</strong><p>I host drives at college; seeing lives helped keeps me coming back.</p></div>
+            <div class="testimonial"><strong>Anita M.</strong><p>My donation helped a newborn — it's a feeling I'll never forget.</p></div>
+            <div class="testimonial"><strong>Vikram P.</strong><p>Corporate drives made it easy for our team to contribute.</p></div>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button onclick="prevTest()" aria-label="Previous">◀</button>
+            <button onclick="nextTest()" aria-label="Next">▶</button>
+            <div style="margin-left:auto" class="muted">Share your story — <a href="#contact">contact us</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" style="margin-top:28px">
+        <h2>FAQ</h2>
+        <div class="hero-card">
+          <div class="faq-grid" style="margin-top:12px">
+            <details>
+              <summary>Does donating hurt?</summary>
+              <p style="margin:8px 0;color:var(--muted)">You'll feel a small pinch when the needle is inserted. The donation itself is usually painless.</p>
+            </details>
+            <details>
+              <summary>How often can I donate?</summary>
+              <p style="margin:8px 0;color:var(--muted)">Whole blood donors usually wait 8–16 weeks depending on local rules; platelet donors may give more often.</p>
+            </details>
+            <details>
+              <summary>Can I donate if I have a tattoo?</summary>
+              <p style="margin:8px 0;color:var(--muted)">Some centers require a waiting period after tattoos. Check local guidelines.</p>
+            </details>
+            <details>
+              <summary>Will my blood be tested?</summary>
+              <p style="margin:8px 0;color:var(--muted)">Yes — all donated blood is screened for infections to ensure recipient safety.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="margin-top:28px">
+        <h2>Contact & Support</h2>
+        <div class="hero-card" style="display:grid;grid-template-columns:1fr 320px;gap:12px">
+          <div>
+            <p style="color:var(--muted)">Have questions? Reach out to our support team or follow us on social channels.</p>
+            <form onsubmit="return false" style="display:flex;gap:8px;margin-top:10px">
+              <input id="supportEmail" placeholder="Your email" style="padding:10px;border-radius:8px;border:1px solid #e6e9ef;flex:1" />
+              <button class="btn btn-primary" onclick="sendSupport()">Send</button>
+            </form>
+            <div id="supportMsg" style="margin-top:8px;color:var(--muted);display:none"></div>
+          </div>
+
+          <aside>
+            <h4 style="margin-top:0">Emergency</h4>
+            <p style="color:var(--muted)">+91 98765 43210</p>
+            <h4 style="margin-top:12px">Address</h4>
+            <p style="color:var(--muted)">123 Hope Street, Your City</p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div>© <span id="year"></span> LifeStream. All rights reserved. Built for awareness & community.</div>
+      <div style="margin-top:6px;color:var(--muted)">Made with ♥ — share to help find donors.</div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Quick book a slot</h3>
+      <form onsubmit="submitModal(event)">
+        <label for="mname">Full name</label>
+        <input id="mname" required />
+
+        <label for="mblood">Blood group</label>
+        <select id="mblood"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select>
+
+        <label for="mdate">Preferred date</label>
+        <input id="mdate" type="date" />
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="submit" class="btn btn-primary">Confirm</button>
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Back to top" onclick="scrollToTop()">↑</button>
+
+  <script>
+    // -------------------------
+    // Small interactive JS
+    // -------------------------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple mock search for demo PIN/city values
+    const demoCenters = {
+      '600001':['Red Cross Donation Center — 1.2 km','City Hospital Blood Bank — 2.4 km','Community Clinic — 3.7 km'],
+      '641602':['Tirupur Blood Bank — 2.5 km','Metro Hospital — 4.0 km']
+    };
+
+    function mockSearch(){
+      const val = document.getElementById('location').value.trim();
+      const container = document.getElementById('searchResults');
+      container.innerHTML = '';
+      if(!val){ alert('Please enter a city or PIN code'); return; }
+      const results = demoCenters[val] || ['Red Cross Donation Center — 2.5 km','City Blood Bank — 3.1 km','Community Hospital — 4.6 km'];
+      const title = document.createElement('div'); title.style.fontWeight = '700'; title.textContent = 'Nearby centers';
+      const ul = document.createElement('ul'); ul.style.paddingLeft = '18px'; ul.style.color = 'var(--muted)';
+      results.forEach(r => { const li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
+      container.appendChild(title); container.appendChild(ul);
+      container.style.display = 'block';
+    }
+
+    // Form submission
+    let formLocked = false;
+    function isEmail(s){ return /\S+@\S+\.\S+/.test(s); }
+
+    function submitForm(e){
+      e.preventDefault();
+      if(formLocked) return;
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ alert('Please fill required fields'); return; }
+      if(!isEmail(email)){ alert('Please provide a valid email'); return; }
+      formLocked = true;
+      setTimeout(()=> {
+        document.getElementById('formMsg').style.display = 'block';
+        // Use template literal correctly
+        document.getElementById('formMsg').textContent = `Thanks, ${name}! Your booking request was received. We'll contact you at ${email}.`;
+        document.getElementById('contactForm').reset();
+        formLocked = false;
+      }, 800);
+    }
+
+    // Modal controls
+    function openModal(){
+      document.getElementById('modal').style.display = 'flex';
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+      const first = document.querySelector('#modal input, #modal select, #modal button');
+      if(first) first.focus();
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+    function submitModal(e){
+      e.preventDefault();
+      alert('Slot confirmed — thank you!');
+      closeModal();
+    }
+
+    // Testimonials controls
+    let idx = 0;
+    const tests = document.querySelectorAll('#testimonials .testimonial');
+    function showTest(i){
+      if(!tests || tests.length === 0) return;
+      tests.forEach((t,s)=> t.style.display = s===i ? 'block' : 'none');
+    }
+    function prevTest(){
+      if(!tests || tests.length === 0) return;
+      idx = (idx-1 + tests.length) % tests.length;
+      showTest(idx);
+    }
+    function nextTest(){
+      if(!tests || tests.length === 0) return;
+      idx = (idx+1) % tests.length;
+      showTest(idx);
+    }
+    if(tests.length) showTest(0);
+
+    // Counters animation
+    function animateCounter(id,to,duration=1200){
+      const el = document.getElementById(id);
+      if(!el) return;
+      let start = 0;
+      const step = Math.max(1, Math.floor(to / (duration/30)));
+      const iv = setInterval(()=>{
+        start += step;
+        if(start >= to){ el.textContent = to; clearInterval(iv); }
+        else el.textContent = start;
+      }, 30);
+    }
+    animateCounter('cDon', 324);
+    animateCounter('cLives', 912);
+    animateCounter('cCenters', 18);
+
+    // Back to top visibility
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=> {
+      toTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+    function scrollToSection(sel){ const el = document.querySelector(sel); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+    // Support send
+    function sendSupport(){
+      const email = document.getElementById('supportEmail').value.trim();
+      if(!isEmail(email)){ alert('Please enter a valid email'); return; }
+      document.getElementById('supportMsg').style.display = 'block';
+      // proper template literal
+      document.getElementById('supportMsg').textContent = `Thanks! We'll reply to ${email} soon.`;
+      document.getElementById('supportEmail').value = '';
+    }
+
+    // Small accessibility: ESC closes modal
+    window.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    // Ensure search triggered by Enter key
+    const locInput = document.getElementById('location');
+    if(locInput){
+      locInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') { e.preventDefault(); mockSearch(); } });
+    }
+
+    // Prevent accidental double-clicks on quick book
+    document.querySelectorAll('.btn-primary').forEach(b => {
+      b.addEventListener('dblclick', (ev) => ev.preventDefault());
+    });
+
+    // Make sure details elements are keyboard friendly
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.open = !d.open; } });
+    });
+
+    // Accessibility: add role on testimonials for screen readers
+    const testsEl = document.getElementById('testimonials');
+    if(testsEl) testsEl.setAttribute('role','list');
+
+    // -------------------------
+    // Demo-specific logic: dynamic repeat percent
+    // -------------------------
+    (function randomizeRepeat(){
+      const el = document.getElementById('repeat-percent');
+      if(!el) return;
+      let v = 52 + Math.floor(Math.random()*10);
+      el.textContent = v + '%';
+    })();
+
+      </script>
+</body>
+</html>
